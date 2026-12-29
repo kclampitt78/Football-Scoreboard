@@ -899,8 +899,8 @@ function vCommand(raw){
   if(/\bundo\b|take (it|that) back|never ?mind/.test(t)){undo();did='Undo'}
   else if(/touch ?down|\btd\b/.test(t))play('TD','Touchdown',g.poss);
   else if(/field goal|\bfg\b/.test(t))play('FG','Field goal',g.poss);
-  else if(/extra point|\bpat\b|kick is good|\bxp\b/.test(t))play('XP','Extra point',g.poss);
-  else if(/(two|2) ?(point|pt)|conversion/.test(t))play('2PT','2-point conversion',g.poss);
+  else if(/extra point|\bpat\b|kick is good|\bxp\b/.test(t))play('XP','Extra point',vLastTD??g.poss);
+  else if(/(two|2) ?(point|pt)|conversion/.test(t))play('2PT','2-point conversion',vLastTD??g.poss);
   else if(/safety/.test(t))play('SAF','Safety',1-g.poss);
   else if(/time ?out/.test(t)){const i=ti==null?g.poss:ti;vClick(`[data-to="${i}"]`);did='Timeout · '+nm(i)}
   else if(/half ?time/.test(t)){snap();setQtr('HALF');save();render();did='Halftime'}
@@ -917,15 +917,22 @@ function vCommand(raw){
   else if(/turnover|intercept|fumble|change (of )?possession|flip|switch (the )?ball/.test(t)){vClick('[data-act="flip"]');did='Ball · '+nm(S.game.poss)}
   else if(ti!=null&&/\bball\b|possession/.test(t)){vClick(`[data-ball="${ti}"]`);did='Ball · '+nm(ti)}
   if(did)vpill(`✓ <b>${did}</b>`,2200);else vpill(`Didn't catch that: “${esc(raw)}”`,2600)}
+let vWant=false,vFails=0,vLastTD=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)vLastTD=b.dataset.play==='TD'?+b.dataset.team:(b.dataset.play==='XP'||b.dataset.play==='2PT'?vLastTD:null)},true);
+function vIdle(){if(vWant)vpill('🎤 Voice on · say “touchdown '+esc(S.teams[S.game.poss].name)+'”',0)}
+function vListen(){
+  if(!vWant)return;
+  vrec=new SR();vrec.lang='en-US';vrec.interimResults=false;vrec.maxAlternatives=3;vrec.continuous=false;
+  vrec.onresult=e=>{vFails=0;const alts=[...e.results[0]].map(a=>a.transcript);vCommand(alts[0]);clearTimeout(vpT);vpT=setTimeout(vIdle,2200)};
+  vrec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){vWant=false;vSet(false);vpill('Mic is blocked. Allow the microphone for this site in Safari, then tap 🎤 again.',4000)}
+    else if(e.error!=='no-speech'&&e.error!=='aborted'){vFails++}};
+  vrec.onend=()=>{if(!vWant){vSet(false);return}if(vFails>4){vWant=false;vSet(false);vpill('Voice stopped. Tap 🎤 to turn it back on.',3500);return}setTimeout(()=>{if(vWant)try{vListen()}catch(e){}},250)};
+  try{vrec.start()}catch(e){vFails++;setTimeout(()=>{if(vWant)vListen()},800)}}
 function vStart(){
   if(!SR){vpill('Voice needs Safari on the iPad',3000);return}
-  if(vOn){try{vrec.stop()}catch(e){}return}
-  vrec=new SR();vrec.lang='en-US';vrec.interimResults=false;vrec.maxAlternatives=3;vrec.continuous=false;
-  let got=false;
-  vrec.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>a.transcript);vCommand(alts[0])};
-  vrec.onerror=e=>{vSet(false);vpill(e.error==='not-allowed'||e.error==='service-not-allowed'?'Mic is blocked here. Voice works on the GitHub site with the mic allowed.':e.error==='no-speech'?'Didn’t hear anything. Tap 🎤 and try again.':'Voice error: '+esc(e.error),3600)};
-  vrec.onend=()=>{vSet(false);if(!got&&$('vpill').textContent.startsWith('Listening'))$('vpill').classList.remove('show')};
-  try{vrec.start();vSet(true);vpill('🎤 Listening… say “touchdown '+esc(S.teams[S.game.poss].name)+'”',0)}catch(e){vSet(false);vpill('Voice could not start',2500)}}
+  if(vWant){vWant=false;try{vrec&&vrec.abort()}catch(e){}vSet(false);vpill('🎤 Voice off',1500);return}
+  vWant=true;vFails=0;vSet(true);vIdle();vListen()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&vWant){try{vrec&&vrec.abort()}catch(e){}}else if(!document.hidden&&vWant){vListen()}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-voice]'))vStart()});
 
 requestAnimationFrame(()=>{strip($('tkScroll'),45);strip($('tkNewsScroll'),70);});
