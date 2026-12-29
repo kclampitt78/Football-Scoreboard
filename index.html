@@ -561,7 +561,7 @@
 
 <div id="setup">
   <div class="sheet">
-    <h2>TEAM SETUP</h2>
+    <h2>TEAM SETUP <small style="opacity:.45;font-size:.45em;letter-spacing:.05em">VERSION 12/29 · 3:30 PM</small></h2>
     <div class="field"><label>CHOOSE THEME</label><div class="throw" id="thRow"></div></div>
     <div class="field"><label>GAME TITLE</label><input id="titleIn" maxlength="40"></div>
     <div class="sgrid" id="sgrid"></div>
@@ -919,20 +919,25 @@ function vCommand(raw){
   if(did)vpill(`✓ <b>${did}</b>`,2200);else vpill(`Didn't catch that: “${esc(raw)}”`,2600)}
 let vWant=false,vFails=0,vLastTD=null;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)vLastTD=b.dataset.play==='TD'?+b.dataset.team:(b.dataset.play==='XP'||b.dataset.play==='2PT'?vLastTD:null)},true);
-function vIdle(){if(vWant)vpill('🎤 Voice on · say “touchdown '+esc(S.teams[S.game.poss].name)+'”',0)}
+function vIdle(){if(vWant&&!vPaused)vpill('🎤 Voice on · say “touchdown '+esc(S.teams[S.game.poss].name)+'”',0)}
+let vPaused=false,vEverOK=false,vRT=null;
+function vPause(){if(!vWant)return;vPaused=true;clearTimeout(vpT);vpill('🎤 Voice paused · tap anywhere to resume',0)}
 function vListen(){
-  if(!vWant)return;
-  vrec=new SR();vrec.lang='en-US';vrec.interimResults=false;vrec.maxAlternatives=3;vrec.continuous=false;
-  vrec.onresult=e=>{vFails=0;const alts=[...e.results[0]].map(a=>a.transcript);vCommand(alts[0]);clearTimeout(vpT);vpT=setTimeout(vIdle,2200)};
-  vrec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){vWant=false;vSet(false);vpill('Mic is blocked. Allow the microphone for this site in Safari, then tap 🎤 again.',4000)}
+  if(!vWant)return;clearTimeout(vRT);
+  try{vrec&&(vrec.onend=null,vrec.abort())}catch(e){}
+  const r=new SR();vrec=r;r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;r.continuous=true;
+  r.onstart=()=>{vEverOK=true;vPaused=false;vIdle()};
+  r.onresult=e=>{for(let k=e.resultIndex;k<e.results.length;k++){const res=e.results[k];if(res.isFinal===false)continue;vFails=0;vCommand(res[0].transcript);clearTimeout(vpT);vpT=setTimeout(vIdle,2200)}};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){if(!vEverOK){vWant=false;vSet(false);vpill('Mic is blocked. Allow the microphone for this site in Safari, then tap 🎤 again.',4500)}else vPause()}
     else if(e.error!=='no-speech'&&e.error!=='aborted'){vFails++}};
-  vrec.onend=()=>{if(!vWant){vSet(false);return}if(vFails>4){vWant=false;vSet(false);vpill('Voice stopped. Tap 🎤 to turn it back on.',3500);return}setTimeout(()=>{if(vWant)try{vListen()}catch(e){}},250)};
-  try{vrec.start()}catch(e){vFails++;setTimeout(()=>{if(vWant)vListen()},800)}}
+  r.onend=()=>{if(vrec!==r||!vWant||vPaused)return;if(vFails>=3){vFails=0;vPause();return}vRT=setTimeout(()=>{if(vWant&&!vPaused)vListen()},300)};
+  try{r.start()}catch(e){vPause()}}
+document.addEventListener('pointerdown',e=>{if(vWant&&vPaused&&!e.target.closest('[data-voice]')){vPaused=false;vFails=0;vListen()}},true);
 function vStart(){
   if(!SR){vpill('Voice needs Safari on the iPad',3000);return}
-  if(vWant){vWant=false;try{vrec&&vrec.abort()}catch(e){}vSet(false);vpill('🎤 Voice off',1500);return}
-  vWant=true;vFails=0;vSet(true);vIdle();vListen()}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&vWant){try{vrec&&vrec.abort()}catch(e){}}else if(!document.hidden&&vWant){vListen()}});
+  if(vWant){vWant=false;vPaused=false;clearTimeout(vRT);try{vrec&&(vrec.onend=null,vrec.abort())}catch(e){}vSet(false);vpill('🎤 Voice off',1500);return}
+  vWant=true;vPaused=false;vFails=0;vSet(true);vListen()}
+document.addEventListener('visibilitychange',()=>{if(!vWant)return;if(document.hidden){clearTimeout(vRT);try{vrec&&(vrec.onend=null,vrec.abort())}catch(e){}}else{vPaused=false;vFails=0;vListen()}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-voice]'))vStart()});
 
 requestAnimationFrame(()=>{strip($('tkScroll'),45);strip($('tkNewsScroll'),70);});
