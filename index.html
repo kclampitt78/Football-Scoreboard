@@ -9,7 +9,7 @@
 <meta name="claude:search" content="A broadcast-style football scoreboard for an iPad or phone with two team panels, scoring buttons for touchdowns, extra points, field goals and safeties, a game clock, quarters, timeouts, down and distance, and possession. Touchdowns set off fireworks and field goals show a kick through the uprights. Includes a swipeable sports ticker, undo, full-screen mode and team setup with logos that set the team colors.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Kaushan+Script&family=Russo+One&display=swap" rel="stylesheet">
 <style>
   :root{
     --gold:#f5c542; --ink:#03050c; --panel:#0c1326; --line:rgba(255,255,255,.12);
@@ -261,7 +261,7 @@
   .field input[type=color]{padding:4px;height:50px}
   .frow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
   .hint{font-size:15px;opacity:.6;margin:4px 0 0}
-  .throw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .throw{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   .throw .btn{min-height:56px;font-size:17px}
   .sfoot{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
   .sfoot .btn{min-height:52px;padding:0 24px}
@@ -414,6 +414,74 @@
     box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .25s ease;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #vpill.show{transform:translate(-50%,0)}
   #vpill b{color:var(--gold)}
+
+  /* ===== ESPN bowl theme ===== */
+  body.th-espn .titlebar{display:none}
+  body.th-espn .matchup{padding-top:6px}
+  body.th-espn .teams{background:linear-gradient(90deg,var(--c0) 0%,var(--c0d) 46%,#0b0d14 50%,var(--c1d) 54%,var(--c1) 100%);
+    border:2px solid rgba(255,255,255,.18);border-radius:8px 8px 0 0;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+  body.th-espn .teams::after{background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 3px,transparent 3px 9px),
+    linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.25) 100%)}
+  body.th-espn .teams .team{align-items:stretch;padding:clamp(4px,1vh,10px) clamp(128px,14.5vw,190px) clamp(6px,1.2vh,12px) clamp(12px,1.6vw,24px)}
+  body.th-espn .teams .team.t1{padding:clamp(4px,1vh,10px) clamp(12px,1.6vw,24px) clamp(6px,1.2vh,12px) clamp(128px,14.5vw,190px)}
+  body.th-espn .secbox{display:flex;flex-direction:column;justify-content:center;width:100%;min-width:0;gap:clamp(0px,.4vh,4px)}
+  body.th-espn .nmrow{display:flex;align-items:baseline;gap:clamp(5px,.6vw,9px);min-width:0;text-shadow:0 2px 3px rgba(0,0,0,.5)}
+  body.th-espn .t1 .nmrow{justify-content:flex-end}
+  body.th-espn .nmrow .rank{color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(13px,min(2.6vh,1.6vw),26px)}
+  body.th-espn .nmrow .name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:normal;font-size:clamp(15px,min(3vh,1.8vw),30px);letter-spacing:.03em}
+  body.th-espn .tline{flex:1;align-items:center;gap:clamp(10px,1.8vw,28px);min-height:0}
+  body.th-espn .t0 .tline .logo-wrap{margin:0} body.th-espn .t1 .tline .logo-wrap{margin:0}
+  body.th-espn .t0 .tline .logocol{margin-left:auto} body.th-espn .t1 .tline .logocol{margin-right:auto}
+  body.th-espn .tline .logo-wrap{height:clamp(38px,min(10vh,5.6vw),110px)}
+  body.th-espn.clean .tline .logo-wrap{height:clamp(50px,min(14vh,6.6vw),140px)}
+  body.th-espn .tline .record{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(14px,min(2.8vh,1.7vw),28px)}
+  body.th-espn .tline .logocol{position:relative;gap:clamp(4px,.8vh,8px)}
+  body.th-espn .tline .score{font-family:'Russo One','Teko',sans-serif;font-weight:400;font-size:clamp(40px,min(6.6vw,12vh),140px);line-height:1;
+    position:relative;display:inline-block;min-width:1.3em;text-align:center;text-shadow:0 3px 6px rgba(0,0,0,.5)}
+  body.th-espn.clean .tline .score{font-size:clamp(50px,min(7.4vw,17vh),180px)}
+  body.th-espn .tline .tos{flex-direction:row;gap:clamp(4px,.6vw,8px)}
+  body.th-espn .tline .to{width:clamp(14px,1.9vw,28px);height:clamp(3px,.55vh,5px);border-radius:2px}
+  body.th-espn .tline .ptri{position:absolute;left:50%;top:clamp(-14px,-1.4vh,-6px);bottom:auto;transform:translateX(-50%);
+    border-bottom:none;border-top:clamp(8px,1.1vw,13px) solid #fff}
+  body.th-espn .cbox{top:0;bottom:0;transform:translateX(-50%);width:clamp(210px,24vw,320px);clip-path:none;border-radius:0;
+    background:linear-gradient(180deg,#1a1d27 0%,#090b11 100%);justify-content:center;gap:clamp(2px,.8vh,8px)}
+  body.th-espn .cbox::before{display:none}
+  body.th-espn.clean .cbox{width:clamp(230px,26vw,350px)}
+  body.th-espn .ctab{background:#05060a;border:1px solid rgba(255,255,255,.16);border-radius:6px;box-shadow:none;font-size:clamp(14px,min(2.6vh,1.7vw),26px)}
+  body.th-espn .crow .cq,body.th-espn .crow .cpc{color:#f5c542}
+  body.th-espn .crow .cclock{font-size:clamp(22px,min(4.6vh,3vw),46px)}
+  body.th-espn .secstrip{display:block;text-align:center;background:linear-gradient(180deg,#1a1d27,#07080c);color:#fff;
+    font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(13px,min(2.6vh,1.7vw),26px);
+    padding:clamp(3px,.7vh,7px) 0;border-radius:0 0 8px 8px;box-shadow:0 8px 20px rgba(0,0,0,.5);position:relative;z-index:2}
+  body.th-espn .secstrip:empty{display:none}
+  /* ESPN score roll: old number rises out, new one drops in */
+  .score .s-old{position:absolute;left:0;right:0;top:0;animation:sOld .35s ease-in forwards}
+  .score .s-new{display:inline-block;animation:sNew .5s cubic-bezier(.2,1.3,.4,1) .45s both}
+  @keyframes sOld{to{transform:translateY(-120%);opacity:0}}
+  @keyframes sNew{0%{transform:translateY(-160%);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+  /* ESPN banner */
+  body.th-espn #banner{transform:translateY(-12%)}
+  .bn.esb{width:min(92%,1100px);justify-content:flex-start;gap:0;padding:0;background:none;border:none;animation:esIn 2.1s cubic-bezier(.2,.8,.2,1) forwards}
+  .es-ball{flex:none;height:clamp(80px,17vh,170px);aspect-ratio:1.55;border-radius:50%;background:radial-gradient(ellipse at 40% 35%,#3a3d45,#0b0c10 70%);
+    border:3px solid var(--bc);display:flex;align-items:center;justify-content:center;padding:4% 14%;z-index:2;box-shadow:0 8px 20px rgba(0,0,0,.6);color:#fff;
+    margin-right:calc(-1 * clamp(30px,5vw,60px))}
+  .es-ball img{max-width:100%;max-height:100%;object-fit:contain}
+  .es-txt{flex:1;min-width:0;background:linear-gradient(180deg,var(--bc),var(--bcd));border:2px solid rgba(255,255,255,.25);border-radius:6px;
+    padding:clamp(8px,1.6vh,16px) clamp(20px,3vw,40px) clamp(8px,1.6vh,16px) clamp(50px,7vw,90px);box-shadow:0 0 30px color-mix(in srgb,var(--bc) 70%,transparent)}
+  .es-team{color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.35em;text-transform:uppercase;font-size:clamp(14px,2.6vh,26px);text-align:center}
+  .es-td{color:#fff;font-family:'Russo One','Teko',sans-serif;font-size:clamp(44px,min(11vh,8vw),120px);line-height:1;letter-spacing:.04em;text-align:center;
+    text-transform:uppercase;white-space:nowrap;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+  @keyframes esIn{0%{transform:translateX(-30%);opacity:0}12%{transform:none;opacity:1}86%{transform:none;opacity:1}100%{transform:translateX(15%);opacity:0}}
+  @media (orientation:portrait){
+    body.th-espn .teams .team{padding:6px clamp(110px,15vw,140px) 8px 8px} body.th-espn .teams .team.t1{padding:6px 8px 8px clamp(110px,15vw,140px)}
+    body.th-espn .tline{flex-wrap:wrap;justify-content:center;row-gap:2px;gap:8px}
+    body.th-espn .nmrow,body.th-espn .t1 .nmrow{justify-content:center}
+    body.th-espn .tline .record{display:none}
+    body.th-espn .t0 .tline .logocol,body.th-espn .t1 .tline .logocol{margin:0}
+    body.th-espn .tline .logo-wrap{height:min(9vw,10vh)} body.th-espn .tline .score,body.th-espn.clean .tline .score{font-size:min(9vw,10vh)}
+    body.th-espn .cbox{width:clamp(150px,22vw,200px)}
+    body.th-espn .crow .cclock{font-size:min(5vw,4vh)}
+  }
   /* +points pop */
   .plus{position:absolute;left:50%;top:10%;transform:translate(-50%,0);z-index:30;pointer-events:none;
     font-family:'Teko','Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(34px,min(6vw,11vh),110px);line-height:.8;color:var(--gold);
@@ -561,7 +629,7 @@
 
 <div id="setup">
   <div class="sheet">
-    <h2>TEAM SETUP <small style="opacity:.45;font-size:.45em;letter-spacing:.05em">VERSION 12/29 · 3:30 PM</small></h2>
+    <h2>TEAM SETUP <small style="opacity:.45;font-size:.45em;letter-spacing:.05em">VERSION 12/30 · 12:30 PM</small></h2>
     <div class="field"><label>CHOOSE THEME</label><div class="throw" id="thRow"></div></div>
     <div class="field"><label>GAME TITLE</label><input id="titleIn" maxlength="40"></div>
     <div class="sgrid" id="sgrid"></div>
@@ -614,7 +682,10 @@ function buildStatic(){
       sc=`<div class="logocol"><div class="score"></div><i class="ptri"></i></div>`;
     const oinfo=`<div class="tinfo"><span class="rank"></span><span class="name"></span><span class="record"></span></div>`;
     const snm=`<div class="nmrow"><span class="rank"></span><span class="name"></span></div>`;
-    $('team'+i).innerHTML=S.theme==='sec'
+    const esc2=`<div class="logocol"><div class="score"></div><div class="tos"></div><i class="ptri"></i></div>`;
+    $('team'+i).innerHTML=S.theme==='espn'
+      ?`<div class="secbox">${snm}<div class="tline">${i===0?`<div class="logo-wrap"></div><span class="record"></span>${esc2}`:`${esc2}<span class="record"></span><div class="logo-wrap"></div>`}</div></div>`
+      :S.theme==='sec'
       ?`<div class="secbox">${snm}<div class="tline">${i===0?`<div class="logo-wrap"></div><span class="record"></span><div class="tos"></div>${sc}`:`${sc}<div class="tos"></div><span class="record"></span><div class="logo-wrap"></div>`}</div></div>`
       :S.theme==='cfp'
       ?`<div class="tline">${i===0?`${oinfo}<div class="logo-wrap"></div><div class="tos"></div>${sc}`:`${sc}<div class="tos"></div><div class="logo-wrap"></div>${oinfo}`}</div>`
@@ -636,10 +707,10 @@ function buildStatic(){
 const tosHTML=n=>[0,1,2].map(k=>`<i class="to${k<n?'':' used'}"></i>`).join('');
 function ddText(){const g=S.game;if(g.qtr==='HALF'||g.qtr==='FINAL')return'';return`${DOWNS[g.down-1]} & ${g.goal?'GOAL':g.dist}`}
 
-const THEMES=[{k:'btn',name:'BIG TEN NETWORK'},{k:'cfp',name:'COLLEGE FOOTBALL PLAYOFF'},{k:'sec',name:'SEC'}];
+const THEMES=[{k:'btn',name:'BIG TEN NETWORK'},{k:'cfp',name:'COLLEGE FOOTBALL PLAYOFF'},{k:'sec',name:'SEC'},{k:'espn',name:'ESPN BOWL'}];
 function render(){
   const g=S.game,root=document.documentElement.style;
-  document.body.classList.toggle('th-btn',S.theme==='btn');document.body.classList.toggle('th-sec',S.theme==='sec');
+  document.body.classList.toggle('th-btn',S.theme==='btn');document.body.classList.toggle('th-sec',S.theme==='sec');document.body.classList.toggle('th-espn',S.theme==='espn');
   $('secStrip').textContent=S.game.title||'';
   S.teams.forEach((t,i)=>{
     root.setProperty('--c'+i,t.color);root.setProperty('--c'+i+'d',shade(t.color,-.6));root.setProperty('--t'+i,textOn(t.color));
@@ -715,7 +786,9 @@ let bTimer;
 function banner(i,text,td){
   const t=S.teams[i],bn=$('banner');
   bn.style.setProperty('--bc',t.color);bn.style.setProperty('--bcd',shade(t.color,-.45));bn.style.setProperty('--bt',textOn(t.color));
-  bn.innerHTML=td
+  bn.innerHTML=S.theme==='espn'
+    ?`<div class="bn esb"><div class="es-ball">${logoHTML(t)}</div><div class="es-txt"><div class="es-team">${esc(t.name)}</div><div class="es-td">${esc(String(text).replace(/!/g,''))}</div></div></div>`
+    :td
     ?`<div class="bn tdb"><div class="td-logo">${logoHTML(t)}</div><div class="td-txt"><div class="td-team">${esc(t.name)}</div><div class="td-script">Touchdown</div><div class="td-team td-r">${esc(t.name)}</div></div></div>`
     :`<div class="bn"><div class="bn-logo">${logoHTML(t)}</div><div><div class="bn-title">${esc(text)}</div><div class="bn-team">${esc(t.name)}</div></div></div>`;
   bn.classList.remove('show');void bn.offsetWidth;bn.classList.add('show');
@@ -776,7 +849,8 @@ function kick(){if(!clockT){last=performance.now();clockT=setTimeout(loop,200)}}
 $('gclock').onclick=()=>{const g=S.game;if(g.qtr==='HALF'||g.qtr==='FINAL')return;if(!gRun&&g.clock<=0)return;gRun=!gRun;if(gRun)kick();renderClock();save()};
 function stopClock(){gRun=false;renderClock&&$('gclock')&&renderClock()}
 function plusPop(i,n){const col=$('team'+i).querySelector('.logocol');const e=document.createElement('span');e.className='plus';e.textContent='+'+n;col.appendChild(e);setTimeout(()=>e.remove(),1700)}
-function addPts(i,n){snap();S.game.scores[i]=Math.max(0,S.game.scores[i]+n);save();render();if(n>0){popScore(i);if(S.theme==="btn")plusPop(i,n)}}
+function scoreRoll(i,o,n){const el=$('team'+i).querySelector('.score');el.innerHTML=`<span class="s-old">${o}</span><span class="s-new">${n}</span>`;setTimeout(()=>{if(el.querySelector('.s-new'))el.textContent=S.game.scores[i]},1200)}
+function addPts(i,n){snap();const o=S.game.scores[i];S.game.scores[i]=Math.max(0,o+n);save();render();if(n>0){if(S.theme==='espn')scoreRoll(i,o,S.game.scores[i]);else popScore(i);if(S.theme==="btn")plusPop(i,n)}}
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -928,7 +1002,7 @@ function vListen(){
   const r=new SR();vrec=r;r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;r.continuous=true;
   r.onstart=()=>{vEverOK=true;vPaused=false;vIdle()};
   r.onresult=e=>{for(let k=e.resultIndex;k<e.results.length;k++){const res=e.results[k];if(res.isFinal===false)continue;vFails=0;vCommand(res[0].transcript);clearTimeout(vpT);vpT=setTimeout(vIdle,2200)}};
-  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){if(!vEverOK){vWant=false;vSet(false);vpill('Mic is blocked. Allow the microphone for this site in Safari, then tap 🎤 again.',4500)}else vPause()}
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){if(!vEverOK){vWant=false;vSet(false);vpill('Voice blocked ('+esc(e.error)+(navigator.standalone?' · home screen app':'')+'). Open in a Safari tab, check Dictation is on, then tap 🎤.',7000)}else vPause()}
     else if(e.error!=='no-speech'&&e.error!=='aborted'){vFails++}};
   r.onend=()=>{if(vrec!==r||!vWant||vPaused)return;if(vFails>=3){vFails=0;vPause();return}vRT=setTimeout(()=>{if(vWant&&!vPaused)vListen()},300)};
   try{r.start()}catch(e){vPause()}}
