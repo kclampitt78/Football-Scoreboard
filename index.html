@@ -465,7 +465,11 @@
   .es-ball{flex:none;height:clamp(80px,17vh,170px);aspect-ratio:1.55;border-radius:50%;background:radial-gradient(ellipse at 40% 35%,#3a3d45,#0b0c10 70%);
     border:3px solid var(--bc);display:flex;align-items:center;justify-content:center;padding:4% 14%;z-index:2;box-shadow:0 8px 20px rgba(0,0,0,.6);color:#fff;
     margin-right:calc(-1 * clamp(30px,5vw,60px))}
-  .es-ball img{max-width:100%;max-height:100%;object-fit:contain}
+  .es-ball{padding:clamp(10px,2vh,20px) clamp(26px,4.5vw,56px)!important;width:clamp(130px,min(27vh,22vw),270px);aspect-ratio:auto!important}
+  .es-ball img{height:clamp(64px,13.5vh,140px);width:auto;max-width:100%}
+  .es-ball .ph-logo{height:clamp(64px,13.5vh,140px);width:auto}
+  .es-ball img,.es-ball .ph-logo,.bn-logo img,.bn-logo .ph-logo{max-width:100%;max-height:100%;object-fit:contain;animation:logoPop .7s cubic-bezier(.2,1.5,.4,1) .25s both;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+  @keyframes logoPop{0%{transform:scale(0) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
   .es-txt{flex:1;min-width:0;background:linear-gradient(180deg,var(--bc),var(--bcd));border:2px solid rgba(255,255,255,.25);border-radius:6px;
     padding:clamp(8px,1.6vh,16px) clamp(20px,3vw,40px) clamp(8px,1.6vh,16px) clamp(50px,7vw,90px);box-shadow:0 0 30px color-mix(in srgb,var(--bc) 70%,transparent)}
   .es-team{color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.35em;text-transform:uppercase;font-size:clamp(14px,2.6vh,26px);text-align:center}
@@ -629,12 +633,13 @@
 
 <div id="setup">
   <div class="sheet">
-    <h2>TEAM SETUP <small style="opacity:.45;font-size:.45em;letter-spacing:.05em">VERSION 12/30 · 12:30 PM</small></h2>
+    <h2>TEAM SETUP <small style="opacity:.45;font-size:.45em;letter-spacing:.05em">VERSION 12/30 · 1:15 PM</small></h2>
     <div class="field"><label>CHOOSE THEME</label><div class="throw" id="thRow"></div></div>
     <div class="field"><label>GAME TITLE</label><input id="titleIn" maxlength="40"></div>
     <div class="sgrid" id="sgrid"></div>
     <p class="hint">Uploading a logo sets that team's color from the logo. You can still change it by hand. Logos with a clear or transparent background look best. Rank is optional — leave it blank for unranked teams.</p>
     <div class="sfoot">
+      <button class="btn sm" id="reloadBtn">↻ REFRESH</button>
       <button class="btn sm" id="swapBtn">⇄ SWAP SIDES</button>
       <button class="btn sm sel" id="doneBtn">DONE</button>
     </div>
@@ -947,6 +952,7 @@ $('sgrid').addEventListener('change',e=>{
   r.readAsDataURL(e.target.files[0]);
 });
 $('sgrid').addEventListener('click',e=>{const b=e.target.closest('[data-rmlogo]');if(!b)return;S.teams[+b.dataset.rmlogo].logo=null;save();render();renderSetup()});
+$('reloadBtn').onclick=()=>{save();location.replace(location.pathname+'?v='+Date.now())};
 $('thRow').onclick=e=>{const b=e.target.closest('[data-theme]');if(!b)return;S.theme=b.dataset.theme;save();buildStatic();render();renderSetup()};
 $('titleIn').oninput=e=>{S.game.title=e.target.value;save();render()};
 $('setupBtn').onclick=()=>{renderSetup();$('setup').classList.add('open')};
@@ -1013,6 +1019,16 @@ function vStart(){
   vWant=true;vPaused=false;vFails=0;vSet(true);vListen()}
 document.addEventListener('visibilitychange',()=>{if(!vWant)return;if(document.hidden){clearTimeout(vRT);try{vrec&&(vrec.onend=null,vrec.abort())}catch(e){}}else{vPaused=false;vFails=0;vListen()}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-voice]'))vStart()});
+/* auto-update: if a newer copy is on the server, load it */
+(function(){const mine=(document.querySelector('h2 small')||{}).textContent||'';
+  if(!/^https?:/.test(location.protocol)||location.hostname.endsWith('claude.ai')||location.hostname.endsWith('claudeusercontent.com'))return;
+  fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
+    const m=t.match(/VERSION [^<]+/);if(!m||m[0]===mine)return;
+    let k=0;try{k=+sessionStorage.getItem('sbUpd')||0}catch(e){}
+    if(k>1)return;try{sessionStorage.setItem('sbUpd',k+1)}catch(e){}
+    location.replace(location.pathname+'?v='+Date.now());
+  }).catch(()=>{})})();
+
 
 requestAnimationFrame(()=>{strip($('tkScroll'),45);strip($('tkNewsScroll'),70);});
 </script>
