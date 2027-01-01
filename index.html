@@ -420,8 +420,7 @@
   body.th-espn .matchup{padding-top:6px}
   body.th-espn .teams{background:linear-gradient(90deg,var(--c0) 0%,var(--c0d) 46%,#0b0d14 50%,var(--c1d) 54%,var(--c1) 100%);
     border:2px solid rgba(255,255,255,.18);border-radius:8px 8px 0 0;box-shadow:0 8px 24px rgba(0,0,0,.55)}
-  body.th-espn .teams::after{background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 3px,transparent 3px 9px),
-    linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.25) 100%)}
+  body.th-espn .teams::after{background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.25) 100%)}
   body.th-espn .teams .team{align-items:stretch;padding:clamp(4px,1vh,10px) clamp(128px,14.5vw,190px) clamp(6px,1.2vh,12px) clamp(12px,1.6vw,24px)}
   body.th-espn .teams .team.t1{padding:clamp(4px,1vh,10px) clamp(12px,1.6vw,24px) clamp(6px,1.2vh,12px) clamp(128px,14.5vw,190px)}
   body.th-espn .secbox{display:flex;flex-direction:column;justify-content:center;width:100%;min-width:0;gap:clamp(0px,.4vh,4px)}
@@ -486,6 +485,53 @@
     body.th-espn .cbox{width:clamp(150px,22vw,200px)}
     body.th-espn .crow .cclock{font-size:min(5vw,4vh)}
   }
+
+  /* top tab (down & distance) takes the color of the team with the ball, fading to black */
+  body .cbox .ctab{background:linear-gradient(180deg,var(--pc,#333) 0%,color-mix(in srgb,var(--pc,#333) 55%,#000) 60%,color-mix(in srgb,var(--pc,#333) 25%,#000) 100%)!important;
+    color:#fff!important;border-color:rgba(255,255,255,.35)!important;text-shadow:0 1px 3px rgba(0,0,0,.6);transition:background .4s}
+
+  /* ESPN: center (down tab + clock) gets a slight tint of the team with the ball */
+  body.th-espn .cbox{background:linear-gradient(180deg,color-mix(in srgb,var(--pc,#1a1d27) 30%,#0b0d14) 0%,color-mix(in srgb,var(--pc,#090b11) 14%,#05060a) 100%)!important;transition:background .4s}
+  body.th-espn .teams{background:linear-gradient(90deg,var(--c0) 0%,var(--c0) 6%,color-mix(in srgb,var(--c0) 40%,#000) 20%,#07080c 36%,#07080c 64%,color-mix(in srgb,var(--c1) 40%,#000) 80%,var(--c1) 94%,var(--c1) 100%)}
+  body.th-espn .teams .team{color:#fff!important}
+  body.th-espn .teams .team .to{background:#fff}
+  body.th-espn .cbox .ctab{background:linear-gradient(180deg,color-mix(in srgb,var(--pc,#333) 70%,#000) 0%,color-mix(in srgb,var(--pc,#333) 35%,#000) 100%)!important}
+
+  /* Playoff: same fade (school color outside -> black) and possession tint in the center */
+  body.th-cfp .teams{background:linear-gradient(90deg,var(--c0) 0%,var(--c0) 6%,color-mix(in srgb,var(--c0) 40%,#000) 20%,#07080c 36%,#07080c 64%,color-mix(in srgb,var(--c1) 40%,#000) 80%,var(--c1) 94%,var(--c1) 100%)}
+  body.th-cfp .teams .team{color:#fff!important}
+  body.th-cfp .teams .team .to{background:#fff}
+  body.th-cfp .cbox{background:linear-gradient(180deg,color-mix(in srgb,var(--pc,#1a1d27) 30%,#0b0d14) 0%,color-mix(in srgb,var(--pc,#090b11) 14%,#05060a) 100%)!important;transition:background .4s}
+  body.th-cfp .cbox .ctab{background:linear-gradient(180deg,color-mix(in srgb,var(--pc,#333) 70%,#000) 0%,color-mix(in srgb,var(--pc,#333) 35%,#000) 100%)!important}
+
+  /* Playoff: TV-style scoring strip (compact score on the left, team panel slides out) */
+  #cfpTd{display:none}
+  body.th-cfp #cfpTd{display:flex;position:absolute;inset:0;z-index:20;pointer-events:none;visibility:hidden;background:#07080c;overflow:hidden}
+  body.th-cfp #cfpTd.show{visibility:visible;animation:cmOut 4.2s linear forwards}
+  @keyframes cmOut{0%,92%{opacity:1}100%{opacity:0}}
+  #cfpTd .cm-flash{position:absolute;inset:0;z-index:5;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.95) 50%,transparent 70%);transform:translateX(-100%)}
+  #cfpTd.show .cm-flash{animation:cmFlash .5s ease-out forwards}
+  @keyframes cmFlash{to{transform:translateX(100%)}}
+  #cfpTd .cm-left{flex:0 0 44%;display:flex;align-items:center;justify-content:space-evenly;padding:0 2%;
+    background:linear-gradient(90deg,color-mix(in srgb,var(--c0) 70%,#000),#0b0d14 45%,#0b0d14 55%,color-mix(in srgb,var(--c1) 70%,#000));color:#fff}
+  #cfpTd .cm-logo{height:clamp(40px,10vh,100px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+  #cfpTd .cm-logo img{max-width:100%;max-height:100%;object-fit:contain}
+  #cfpTd .cm-sc{font-family:'Russo One','Teko',sans-serif;font-size:clamp(34px,min(5.5vw,11vh),110px);line-height:1}
+  #cfpTd .cm-mid{text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:800}
+  #cfpTd .cm-clk{font-size:clamp(16px,min(3.4vh,2.2vw),34px)} #cfpTd .cm-q{font-size:clamp(12px,min(2.4vh,1.5vw),24px);opacity:.85}
+  #cfpTd .cm-panel{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 75%,#000),var(--sc) 35%,var(--sc) 80%,color-mix(in srgb,var(--sc) 70%,#000));
+    clip-path:inset(0 100% 0 0)}
+  #cfpTd.show .cm-panel{animation:cmPanel .55s cubic-bezier(.2,.8,.2,1) .35s forwards}
+  @keyframes cmPanel{to{clip-path:inset(0 0 0 0)}}
+  #cfpTd .cm-txt{position:relative;z-index:2;text-align:center;color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.45)}
+  #cfpTd .cm-team{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.25em;text-transform:uppercase;font-size:clamp(13px,min(2.6vh,1.6vw),26px)}
+  #cfpTd .cm-word{font-family:'Russo One','Teko',sans-serif;text-transform:uppercase;letter-spacing:.04em;line-height:1;font-size:clamp(30px,min(6vw,11vh),110px);white-space:nowrap}
+  #cfpTd.show .cm-word,#cfpTd.show .cm-team{animation:cmTxt .45s ease-out .7s both}
+  @keyframes cmTxt{from{transform:translateX(-12%);opacity:0}to{transform:none;opacity:1}}
+  #cfpTd .cm-wm{position:absolute;right:-3%;top:50%;transform:translateY(-50%);height:150%;aspect-ratio:1;opacity:.22;display:flex;align-items:center;justify-content:center;filter:grayscale(.2)}
+  #cfpTd .cm-wm img{max-width:100%;max-height:100%;object-fit:contain}
+  @media (orientation:portrait){#cfpTd .cm-left{flex-basis:48%} #cfpTd .cm-word{font-size:min(6.5vw,6vh)}}
   /* +points pop */
   .plus{position:absolute;left:50%;top:10%;transform:translate(-50%,0);z-index:30;pointer-events:none;
     font-family:'Teko','Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(34px,min(6vw,11vh),110px);line-height:.8;color:var(--gold);
@@ -550,6 +596,7 @@
       <div class="teams">
         <div class="team t0" id="team0"></div>
         <div class="team t1" id="team1"></div>
+        <div id="cfpTd"></div>
         <div class="cbox" id="cbox">
           <div class="ctab"><span class="cdd" id="dd"></span></div>
           <div class="crow"><span class="cq" id="qtr"></span><button class="cclock" id="gclock" aria-label="Start or stop the clock"></button><span class="cpc" id="pclock"></span></div>
@@ -633,7 +680,7 @@
 
 <div id="setup">
   <div class="sheet">
-    <h2>TEAM SETUP <small style="opacity:.45;font-size:.45em;letter-spacing:.05em">VERSION 12/30 · 1:45 PM</small></h2>
+    <h2>TEAM SETUP <small style="opacity:.45;font-size:.45em;letter-spacing:.05em">VERSION 12/31 · 11:00 PM</small></h2>
     <div class="field"><label>CHOOSE THEME</label><div class="throw" id="thRow"></div></div>
     <div class="field"><label>GAME TITLE</label><input id="titleIn" maxlength="40"></div>
     <div class="sgrid" id="sgrid"></div>
@@ -715,10 +762,10 @@ function ddText(){const g=S.game;if(g.qtr==='HALF'||g.qtr==='FINAL')return'';ret
 const THEMES=[{k:'btn',name:'BIG TEN NETWORK'},{k:'cfp',name:'COLLEGE FOOTBALL PLAYOFF'},{k:'sec',name:'SEC'},{k:'espn',name:'ESPN BOWL'}];
 function render(){
   const g=S.game,root=document.documentElement.style;
-  document.body.classList.toggle('th-btn',S.theme==='btn');document.body.classList.toggle('th-sec',S.theme==='sec');document.body.classList.toggle('th-espn',S.theme==='espn');
+  document.body.classList.toggle('th-btn',S.theme==='btn');document.body.classList.toggle('th-sec',S.theme==='sec');document.body.classList.toggle('th-espn',S.theme==='espn');document.body.classList.toggle('th-cfp',S.theme==='cfp');
   $('secStrip').textContent=S.game.title||'';
   S.teams.forEach((t,i)=>{
-    root.setProperty('--c'+i,t.color);root.setProperty('--c'+i+'d',shade(t.color,-.6));root.setProperty('--t'+i,textOn(t.color));
+    root.setProperty('--c'+i,t.color);if(i===S.game.poss)root.setProperty('--pc',t.color);root.setProperty('--c'+i+'d',shade(t.color,-.6));root.setProperty('--t'+i,textOn(t.color));
     const el=$('team'+i);
     el.querySelector('.logo-wrap').innerHTML=logoHTML(t);
     el.querySelector('.rank').textContent=t.rank?t.rank:'';
@@ -788,7 +835,22 @@ function strip(el,speed){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(b)$('tkScroll')._nudge(+b.dataset.tk)});
 let bTimer;
+let cfpT;
+function cfpStrip(i,text){
+  const g=S.game,el=$('cfpTd'),t=S.teams[i],T=S.teams;
+  el.style.setProperty('--sc',t.color);
+  const mini=k=>`<div class="cm-logo">${logoHTML(T[k])}</div>`;
+  el.innerHTML=`<div class="cm-flash"></div>
+    <div class="cm-left">${mini(0)}<div class="cm-sc">${g.scores[0]}</div>
+      <div class="cm-mid"><div class="cm-clk">${esc($('gclock').textContent||'')}</div><div class="cm-q">${esc($('qtr').textContent||'')}</div></div>
+      <div class="cm-sc">${g.scores[1]}</div>${mini(1)}</div>
+    <div class="cm-panel"><div class="cm-txt"><div class="cm-team">${esc(t.name)}</div><div class="cm-word">${esc(String(text).replace(/!/g,''))}</div></div>
+      <div class="cm-wm">${logoHTML(t)}</div></div>`;
+  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  clearTimeout(cfpT);cfpT=setTimeout(()=>el.classList.remove('show'),4200);
+}
 function banner(i,text,td){
+  if(S.theme==='cfp'){cfpStrip(i,text);return}
   const t=S.teams[i],bn=$('banner');
   bn.style.setProperty('--bc',t.color);bn.style.setProperty('--bcd',shade(t.color,-.45));bn.style.setProperty('--bt',textOn(t.color));
   bn.innerHTML=S.theme==='espn'
